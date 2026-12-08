@@ -1,7 +1,11 @@
 import type { AssetConfig, Candle, Interval, Quote } from "../types";
 import { fetchJson, type DataProvider } from "./types";
 
-const BASE = "https://api.binance.com";
+// Binance geo-blocks requests from US IPs (HTTP 451), which breaks crypto on
+// US-based hosts like Vercel's iad1 region. The public market-data host
+// `data-api.binance.vision` mirrors the same `/api/v3/*` endpoints without the
+// geo restriction and needs no API key. Override via BINANCE_BASE if needed.
+const BASE = process.env.BINANCE_BASE ?? "https://data-api.binance.vision";
 
 // Binance supports all our intervals natively.
 const INTERVAL_MAP: Record<Interval, string> = {
