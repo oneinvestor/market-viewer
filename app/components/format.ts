@@ -1,4 +1,4 @@
-export function formatPrice(value: number | null, currency?: string): string {
+export function formatPrice(value: number | null | undefined, currency?: string): string {
   if (value == null || !Number.isFinite(value)) return "—";
   const digits = Math.abs(value) >= 1000 ? 2 : Math.abs(value) >= 1 ? 2 : 4;
   const num = value.toLocaleString("es-AR", {
